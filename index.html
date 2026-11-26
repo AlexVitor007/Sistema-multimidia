@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   SoundLab | Áudio Digital
+  </title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<aside>
+<div class="brand"><span class="brand-mark">≋</span> Sound<span>Lab</span></div>
+<small>Um laboratório de áudio digital</small>
+<nav id="nav">
+</nav>
+<p>
+<small>
+     Projeto educacional
+     <br/>
+     Sistemas Multimídia
+    </small>
+</p>
+</aside>
+<main>
+<section class="page" id="home">
+<div class="hero"><div class="hero-copy"><div class="eyebrow">SOUNDLAB / ESTÚDIO DIGITAL</div><h1>O som é mais<br/>do que você <em>ouve.</em></h1><p>Descubra como o áudio se transforma em dados. Escute, experimente e entenda o que acontece por trás de cada som.</p><div class="buttons"><button class="primary" onclick="go('lab')">Experimentar o som ↗</button><button onclick="go('sound')">Começar pela teoria</button></div></div><div class="hero-studio"><div class="studio-head"><span><i></i> OSCILADOR</span><span id="homeHz">440 Hz</span></div><canvas aria-label="Visualização da onda sonora" height="220" id="homeWave" width="480"></canvas><div class="studio-controls"><button aria-label="Reproduzir tom" id="homePlay" onclick="homeTone()">▶</button><label for="homeFreq">Frequência<input id="homeFreq" max="880" min="110" step="10" type="range" value="440"/></label></div><small>Ajuste a frequência e pressione play. Use volume baixo.</small></div></div>
+<h2>Explore o estúdio</h2>
+<div class="grid" id="tiles">
+</div>
+</section>
+<section class="page" hidden="" id="sound">
+<span class="tag">
+     Módulo 01
+    </span>
+<h1>
+     O que é o som?
+    </h1>
+<p>
+     O som é uma vibração mecânica que se propaga em um meio. O áudio digital representa sinais sonoros por números, permitindo armazenar, processar e reproduzir o som em computadores.
+    </p>
+<div class="grid">
+<div class="card">
+<h3>
+       Frequência
+      </h3>
+<div id="vector-frequency">
+</div>
+<p>
+       Medida em hertz (Hz), indica quantos ciclos ocorrem por segundo. Frequências maiores tendem a soar mais agudas.
+      </p>
+</div>
+<div class="card">
+<h3>
+       Amplitude
+      </h3>
+<div id="vector-amplitude">
+</div>
+<p>
+       É a magnitude da oscilação. Mantidas as demais condições, maior amplitude tende a produzir maior intensidade sonora percebida.
+      </p>
+</div>
+</div>
+<h2>
+     Da captura à reprodução
+    </h2>
+    </p>
+<div class="grid" id="photos">
+</div>
+<button onclick="go('digital')">
+     Explorar digitalização →
+    </button>
+<div class="lesson-nav"></div></section>
+<section class="page" hidden="" id="digital">
+<span class="tag">
+     Módulo 02
+    </span>
+<h1>
+     Do analógico ao digital
+    </h1>
+<p>
+     A conversão analógico-digital mede o sinal em instantes discretos, aproxima suas amplitudes a níveis representáveis e codifica esses valores em bits.
+    </p>
+<div class="card">
+<h3>Etapas da digitalização do áudio</h3>
+<p class="media-note">Animação montada no Pencil2D: sinal analógico, amostragem, quantização e codificação.</p>
+<div id="digitalGif"></div>
+</div>
+<div class="grid">
+<div class="card">
+<h3>
+       Taxa de amostragem
+      </h3>
+<p>
+       44,1 kHz equivale a 44.100 amostras por segundo, por canal. Para evitar aliasing, a frequência de amostragem deve superar o dobro da maior frequência presente no sinal, com filtragem adequada.
+      </p>
+</div>
+<div class="card">
+<h3>
+       Profundidade de bits
+      </h3>
+<p>
+       16 bits permitem 65.536 níveis possíveis. Mais bits reduzem o erro de quantização, nas mesmas condições.
+      </p>
+</div>
+</div>
+<h2>
+     Escute a diferença
+    </h2>
+<p>
+     Mesma gravação tratada, com apenas um parâmetro alterado por comparação.
+    </p>
+<div class="grid" id="samplingAudio">
+</div>
+<p class="media-note">
+     8 kHz limita a faixa de frequências; 8 bits reduz os níveis de amplitude. Compare com 44,1 kHz e 16 bits. A diferença perceptível depende do sinal e dos fones.
+    </p>
+<div class="lesson-nav"></div></section>
+<section class="page" hidden="" id="lab">
+<span class="tag">
+     Módulo 03
+    </span>
+<h1>
+     Laboratório sonoro
+    </h1>
+<p>
+     Experimente sinais sintetizados e compare suas propriedades. Comece com o volume do dispositivo baixo.
+    </p>
+<div class="card">
+<canvas aria-label="Forma de onda" height="260" id="wave" width="800">
+</canvas>
+<div class="grid">
+<div>
+<label for="freq">
+        Frequência:
+        <strong id="freqOut">
+         440 Hz
+        </strong>
+</label>
+<input id="freq" max="1760" min="110" step="10" type="range" value="440"/>
+</div>
+<div>
+<label for="amp">
+        Amplitude relativa:
+        <strong id="ampOut">
+         30%
+        </strong>
+</label>
+<input id="amp" max="100" min="0" type="range" value="30"/>
+</div>
+<div>
+<label for="shape">
+        Forma de onda
+       </label>
+<select id="shape">
+<option value="sine">
+         Senoidal
+        </option>
+<option value="triangle">
+         Triangular
+        </option>
+<option value="square">
+         Quadrada
+        </option>
+<option value="sawtooth">
+         Dente de serra
+        </option>
+</select>
+</div>
+</div>
+<div class="buttons">
+<button class="primary" onclick="playTone()">
+       ▶ Ouvir por 2 segundos
+      </button>
+<button onclick="stopSound()">
+       ■ Parar
+      </button>
+<button onclick="preset(220)">
+       220 Hz
+      </button>
+<button onclick="preset(440)">
+       440 Hz
+      </button>
+<button onclick="preset(880)">
+       880 Hz
+      </button>
+</div>
+<small>
+      O gráfico mostra 10 milissegundos do sinal idealizado. O ganho de reprodução é limitado.
+     </small>
+</div>
+<h2>
+     Áudio digital: antes e depois
+    </h2>
+<p class="media-note">
+     Compare a gravação sem tratamento com a versão editada no Audacity.
+    </p>
+<div class="grid" id="recordings">
+</div>
+<div class="lesson-nav"></div></section>
+<section class="page" hidden="" id="formats">
+<span class="tag">
+     Módulo 04
+    </span>
+<h1>
+     Formatos e compressão
+    </h1>
+<p>
+     Os formatos de áudio diferem em representação, compressão, compatibilidade e tamanho. WAV com PCM costuma ser usado para edição; MP3 e AAC geralmente usam compressão com perdas; FLAC comprime sem perdas.
+    </p>
+<div class="card">
+<table>
+<thead>
+<tr>
+<th>
+         Formato
+        </th>
+<th>
+         Compressão
+        </th>
+<th>
+         Uso comum
+        </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+         WAV (PCM)
+        </td>
+<td>
+         Sem compressão
+        </td>
+<td>
+         Gravação e edição
+        </td>
+</tr>
+<tr>
+<td>
+         MP3
+        </td>
+<td>
+         Com perdas
+        </td>
+<td>
+         Distribuição
+        </td>
+</tr>
+<tr>
+<td>
+         AAC
+        </td>
+<td>
+         Geralmente com perdas
+        </td>
+<td>
+         Streaming e vídeo
+        </td>
+</tr>
+<tr>
+<td>
+         FLAC
+        </td>
+<td>
+         Sem perdas
+        </td>
+<td>
+         Preservação
+        </td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>
+     Compare a mesma amostra
+    </h2>
+<p>
+     Ouça as versões da mesma gravação tratada, em mono, e compare a qualidade e o tamanho real dos arquivos. O WAV não recupera informações já perdidas na gravação AAC original.
+    </p>
+<div class="grid" id="formatAudio">
+</div>
+<div class="card">
+<h3>
+      Tamanhos dos arquivos
+     </h3>
+<p>Compare o espaço ocupado pelas diferentes versões do mesmo áudio.</p>
+<div id="fileSizes">
+</div>
+</div>
+<div class="card">
+<h3>
+      Calculadora de tamanho PCM
+     </h3>
+<div class="grid">
+<label>
+       Duração (segundos)
+       <input id="duration" min="0" style="width:100%;padding:8px" type="number" value="30"/>
+</label>
+<label>
+       Amostragem
+       <select id="sampleRate">
+<option>
+         44100
+        </option>
+<option>
+         48000
+        </option>
+<option>
+         8000
+        </option>
+</select>
+</label>
+<label>
+       Bits
+       <select id="bits">
+<option>
+         16
+        </option>
+<option>
+         24
+        </option>
+<option>
+         8
+        </option>
+</select>
+</label>
+<label>
+       Canais
+       <select id="channels">
+<option value="2">
+         Estéreo
+        </option>
+<option value="1">
+         Mono
+        </option>
+</select>
+</label>
+</div>
+<div class="big" id="size">
+</div>
+<small>
+      Estimativa em MB decimais, sem cabeçalho: taxa × bits × canais × segundos ÷ 8.
+     </small>
+</div>
+<div class="lesson-nav"></div></section>
+<section class="page" hidden="" id="midi">
+<span class="tag">
+     Módulo 05
+    </span>
+<h1>
+     Música MIDI
+    </h1>
+<p>
+     MIDI armazena eventos musicais, como notas, duração e velocidade de ataque, e não a onda sonora gravada. Um sintetizador interpreta esses eventos para gerar áudio.
+    </p>
+<div class="card">
+<h3>Composição musical no LMMS</h3>
+<p class="media-note">Representação das notas da composição musical e sua versão em áudio.</p>
+<div id="midiImage"></div>
+<div id="midiWav"></div>
+<div class="buttons">
+<a href="media/composicao.mid" download="composicao.mid" id="midiDownload">Baixar arquivo MIDI</a>
+</div>
+<p id="midiStatus" hidden></p>
+</div>
+<div class="lesson-nav"></div></section>
+<section class="page" hidden="" id="video">
+<span class="tag">
+     Módulo 06
+    </span>
+<h1>
+     Áudio na prática
+    </h1>
+<p>
+     Jogos utilizam efeitos e música; filmes combinam diálogos e trilha; podcasts usam voz editada; aplicações educacionais usam narração e feedback sonoro.
+    </p>
+<div class="card">
+<h3>
+      Do som ao arquivo digital
+     </h3>
+<p class="media-note">
+      Vídeo explicativo sobre a captura e edição de áudio.
+     </p>
+<div id="videoSlot">
+</div>
+</div>
+<div class="lesson-nav"></div></section>
+<section class="page" hidden="" id="quiz">
+<span class="tag">
+     Módulo 07
+    </span>
+<h1>
+     Teste seus conhecimentos
+    </h1>
+<p>
+     Cinco perguntas sorteadas de um banco de quinze questões. Ao final, confira o percentual de acertos e o gabarito comentado.
+    </p>
+<div class="card" id="quizBox">
+</div>
+<div class="lesson-nav"></div></section>
+<footer>
+    SoundLab · Protótipo acadêmico de Sistemas Multimídia 
+   </footer>
+</main>
+<script src="navegacao.js">
+</script>
+<script src="medias.js">
+</script>
+<script src="digitalizacao.js">
+</script>
+<script src="laboratorio.js">
+</script>
+<script src="midi.js">
+</script>
+<script src="quiz.js">
+</script>
+<script src="inicio.js"></script>
+  <script src="script.js">
+</script>
+</body>
+</html>
